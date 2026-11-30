@@ -90,6 +90,7 @@ public final class OcrRegionScreen extends Screen {
             c.ocrRegionW = (float) (selectedWidth / width);
             c.ocrRegionH = (float) (selectedHeight / height);
             c.ocrRegionSet = true;
+            ScreenHealthReader.reset();
             Config.save();
         }
 
