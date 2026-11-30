@@ -34,6 +34,17 @@ public final class Config {
     /** zasięg wykrywania gracza pod celownikiem (bloki) */
     public double range = 32.0;
 
+    /** Odczyt liczby zdrowia z zaznaczonego fragmentu ekranu. */
+    public boolean ocrEnabled = false;
+    /** Jednostka liczby odczytywanej z ekranu: true = punkty, false = serca. */
+    public boolean ocrInputPoints = true;
+    public boolean ocrRegionSet = false;
+    /** Obszar zaznaczany względem rozmiaru GUI (0..1). */
+    public float ocrRegionX = 0.42f;
+    public float ocrRegionY = 0.42f;
+    public float ocrRegionW = 0.16f;
+    public float ocrRegionH = 0.10f;
+
     public boolean getRenderingEnabled() { return renderingEnabled; }
 
     public void setRenderingEnabled(boolean v) { renderingEnabled = v; }
@@ -52,13 +63,23 @@ public final class Config {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        INSTANCE.scale = Math.max(0.5f, Math.min(6f, INSTANCE.scale));
-        INSTANCE.barScale = Math.max(0.5f, Math.min(6f, INSTANCE.barScale));
-        INSTANCE.barX = Math.max(0f, Math.min(1f, INSTANCE.barX));
-        INSTANCE.barY = Math.max(0f, Math.min(1f, INSTANCE.barY));
-        INSTANCE.posX = Math.max(0f, Math.min(1f, INSTANCE.posX));
-        INSTANCE.posY = Math.max(0f, Math.min(1f, INSTANCE.posY));
+        INSTANCE.scale = clamp(INSTANCE.scale, 0.5f, 6f);
+        INSTANCE.barScale = clamp(INSTANCE.barScale, 0.5f, 6f);
+        INSTANCE.barX = clamp(INSTANCE.barX, 0f, 1f);
+        INSTANCE.barY = clamp(INSTANCE.barY, 0f, 1f);
+        INSTANCE.posX = clamp(INSTANCE.posX, 0f, 1f);
+        INSTANCE.posY = clamp(INSTANCE.posY, 0f, 1f);
+        INSTANCE.ocrRegionX = clamp(INSTANCE.ocrRegionX, 0f, 1f);
+        INSTANCE.ocrRegionY = clamp(INSTANCE.ocrRegionY, 0f, 1f);
+        INSTANCE.ocrRegionW = clamp(INSTANCE.ocrRegionW, 0.005f, 1f);
+        INSTANCE.ocrRegionH = clamp(INSTANCE.ocrRegionH, 0.005f, 1f);
+        INSTANCE.ocrRegionW = Math.min(INSTANCE.ocrRegionW, 1f - INSTANCE.ocrRegionX);
+        INSTANCE.ocrRegionH = Math.min(INSTANCE.ocrRegionH, 1f - INSTANCE.ocrRegionY);
         save();
+    }
+
+    private static float clamp(float value, float min, float max) {
+        return Math.max(min, Math.min(max, value));
     }
 
     public static void save() {
