@@ -75,10 +75,11 @@ public final class ScreenHealthReader {
     private static BufferedImage capture(Window window, Config c) {
         int guiW = window.getScaledWidth();
         int guiH = window.getScaledHeight();
-        int x = window.getX() + Math.round(c.ocrRegionX * guiW);
-        int y = window.getY() + Math.round(c.ocrRegionY * guiH);
-        int w = Math.max(1, Math.round(c.ocrRegionW * guiW));
-        int h = Math.max(1, Math.round(c.ocrRegionH * guiH));
+        double scale = window.getScaleFactor();
+        int x = window.getX() + (int) Math.round(c.ocrRegionX * guiW * scale);
+        int y = window.getY() + (int) Math.round(c.ocrRegionY * guiH * scale);
+        int w = Math.max(1, (int) Math.round(c.ocrRegionW * guiW * scale));
+        int h = Math.max(1, (int) Math.round(c.ocrRegionH * guiH * scale));
 
         Rectangle bounds = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         x = Math.max(bounds.x, Math.min(x, bounds.x + bounds.width - 1));
@@ -220,6 +221,13 @@ public final class ScreenHealthReader {
         double rounded = Math.round(value * 2.0) / 2.0;
         if (rounded == Math.rint(rounded)) return Long.toString(Math.round(rounded));
         return String.format(java.util.Locale.ROOT, "%.1f", rounded);
+    }
+
+    public static void reset() {
+        lastHealthPoints = null;
+        lastText = "";
+        lastValidMs = 0L;
+        lastScanMs = 0L;
     }
 
     public static boolean hasValue() {
