@@ -183,28 +183,10 @@ public final class HudRenderer {
         }
         // 2. brak licznika - pokazuj gracza, na którego patrzysz
         if (shown == null) shown = lookedAt(mc);
+        if (shown == null) return;
 
-        boolean hasOcrValue = c.ocrEnabled && c.ocrRegionSet && ScreenHealthReader.hasValue();
-        if (shown == null && !hasOcrValue) return;
-
-        String name = shown == null ? null : shown.getName().getString();
-        float hp;
-        float max;
-        float ab;
-
-        if (hasOcrValue) {
-            hp = ScreenHealthReader.getHealthPoints();
-            // The targeted entity supplies its maximum and absorption hearts when available.
-            // If the server does not expose that entity data, keep a sensible full-value range.
-            float knownMax = shown == null ? 20.0f : Math.max(0.0f, shown.getMaxHealth());
-            max = Math.max(knownMax, hp);
-            ab = shown == null ? 0.0f : shown.getAbsorptionAmount();
-        } else {
-            hp = shown.getHealth();
-            max = shown.getMaxHealth();
-            ab = shown.getAbsorptionAmount();
-        }
-
+        String name = shown.getName().getString();
+        float hp = shown.getHealth(), max = shown.getMaxHealth(), ab = shown.getAbsorptionAmount();
         int sw = mc.getWindow().getScaledWidth(), sh = mc.getWindow().getScaledHeight();
 
         if (c.showBar) drawBar(ctx, mc, Math.round(c.barX * sw), Math.round(c.barY * sh), c.barScale, name, hp, max, ab);

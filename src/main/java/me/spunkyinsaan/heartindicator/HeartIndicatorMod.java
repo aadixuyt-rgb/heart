@@ -26,8 +26,6 @@ public class HeartIndicatorMod implements ClientModInitializer {
                 new KeyBinding("key.heartindicator.open_menu", InputUtil.Type.KEYSYM, 74, "key.categories.heartindicator"));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            ScreenHealthReader.tick(client);
-
             while (TOGGLE_KEY_BINDING.wasPressed()) {
                 Config.INSTANCE.setRenderingEnabled(!Config.INSTANCE.getRenderingEnabled());
                 Config.save();
