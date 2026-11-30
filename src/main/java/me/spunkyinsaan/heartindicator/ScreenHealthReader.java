@@ -5,6 +5,7 @@ import net.minecraft.client.util.Window;
 
 import java.awt.AWTException;
 import java.awt.Rectangle;
+import java.awt.GraphicsEnvironment;
 import java.awt.Robot;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -79,7 +80,7 @@ public final class ScreenHealthReader {
         int w = Math.max(1, Math.round(c.ocrRegionW * guiW));
         int h = Math.max(1, Math.round(c.ocrRegionH * guiH));
 
-        Rectangle bounds = robot.getMaximumBounds();
+        Rectangle bounds = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         x = Math.max(bounds.x, Math.min(x, bounds.x + bounds.width - 1));
         y = Math.max(bounds.y, Math.min(y, bounds.y + bounds.height - 1));
         w = Math.max(1, Math.min(w, bounds.x + bounds.width - x));
