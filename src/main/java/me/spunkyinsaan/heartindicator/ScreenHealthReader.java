@@ -99,7 +99,7 @@ public final class ScreenHealthReader {
                 bestScore = candidate.score;
             }
         }
-        return bestScore <= 0.48 ? best : null;
+        return bestScore <= 0.38 ? best : null;
     }
 
     private static Candidate recognize(BufferedImage image, int threshold) {
@@ -168,7 +168,7 @@ public final class ScreenHealthReader {
             }
 
             Match match = matchDigit(pixels, group[0], minY, gw, gh);
-            if (match == null || match.score > 0.48) {
+            if (match == null || match.score > 0.38) {
                 // A slash or other suffix often separates current health from maximum health.
                 if (recognized > 0) break;
                 continue;
@@ -197,14 +197,22 @@ public final class ScreenHealthReader {
     private static Match matchDigit(boolean[][] pixels, int x0, int y0, int width, int height) {
         int bestDigit = -1;
         double bestScore = Double.MAX_VALUE;
+
+        // Keep narrow glyphs such as "1" narrow. The blank side columns are
+        // part of the font template even though they are absent from its bounds.
+        int templateWidth = Math.max(width, (int) Math.round(height * 5.0 / 7.0));
+        int leftPadding = (templateWidth - width) / 2;
+
         for (int digit = 0; digit < DIGITS.length; digit++) {
             int errors = 0;
             for (int ty = 0; ty < 7; ty++) {
                 int sy = y0 + Math.min(height - 1, (int) ((ty + 0.5) * height / 7.0));
                 for (int tx = 0; tx < 5; tx++) {
-                    int sx = x0 + Math.min(width - 1, (int) ((tx + 0.5) * width / 5.0));
+                    int sampleX = (int) ((tx + 0.5) * templateWidth / 5.0);
+                    int sx = x0 + sampleX - leftPadding;
+                    boolean actual = sx >= x0 && sx < x0 + width && pixels[sy][sx];
                     boolean expected = DIGITS[digit][ty].charAt(tx) == '1';
-                    if (pixels[sy][sx] != expected) errors++;
+                    if (actual != expected) errors++;
                 }
             }
             double score = errors / 35.0;
