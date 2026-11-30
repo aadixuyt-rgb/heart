@@ -201,6 +201,11 @@ public class HeartScreen extends Screen {
                 Text.literal("Złap napis lub pasek, aby je przesunąć • kwadracik ↘ zmienia rozmiar • Esc = gotowe")
                         .formatted(Formatting.GRAY),
                 cx, 92, 0xFFFFFF);
+        String lastOcr = ScreenHealthReader.getLastText();
+        ctx.drawCenteredTextWithShadow(this.textRenderer,
+                Text.literal("Ostatni odczyt OCR: " + (lastOcr.isEmpty() ? "brak" : lastOcr))
+                        .formatted(Formatting.GRAY),
+                cx, 104, 0xFFFFFF);
     }
 
     // ------------------------------------------------------------ mysz
