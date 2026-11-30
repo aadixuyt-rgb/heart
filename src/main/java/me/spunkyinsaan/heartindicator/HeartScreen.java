@@ -86,24 +86,50 @@ public class HeartScreen extends Screen {
     @Override
     protected void init() {
         int cx = this.width / 2;
+        addDrawableChild(ButtonWidget.builder(ocrToggleLabel(), b -> {
+            Config.INSTANCE.ocrEnabled = !Config.INSTANCE.ocrEnabled;
+            Config.save();
+            clearAndInit();
+        }).dimensions(cx - 136, 24, 132, 20).build());
+
+        addDrawableChild(ButtonWidget.builder(Text.literal("Zaznacz obszar"), b -> {
+            client.setScreen(new OcrRegionScreen());
+        }).dimensions(cx + 4, 24, 132, 20).build());
+
         addDrawableChild(ButtonWidget.builder(Text.literal("Napis"), b -> {
             Config.INSTANCE.showText = !Config.INSTANCE.showText;
             Config.save();
-        }).dimensions(cx - 78, 20, 76, 20).build());
+        }).dimensions(cx - 78, 52, 76, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Pasek"), b -> {
             Config.INSTANCE.showBar = !Config.INSTANCE.showBar;
             Config.save();
-        }).dimensions(cx + 2, 20, 76, 20).build());
+        }).dimensions(cx + 2, 52, 76, 20).build());
+
+        addDrawableChild(ButtonWidget.builder(inputUnitLabel(), b -> {
+            Config.INSTANCE.ocrInputPoints = !Config.INSTANCE.ocrInputPoints;
+            Config.save();
+            clearAndInit();
+        }).dimensions(cx - 122, this.height - 54, 244, 20).build());
 
         addDrawableChild(ButtonWidget.builder(unitLabel(), b -> {
             Config.INSTANCE.usePoints = !Config.INSTANCE.usePoints;
             Config.save();
             clearAndInit();
-        }).dimensions(cx - 90, this.height - 28, 180, 20).build());
+        }).dimensions(cx - 122, this.height - 28, 244, 20).build());
+    }
+
+    private Text ocrToggleLabel() {
+        return Text.literal("Odczyt ekranu: " + (Config.INSTANCE.ocrEnabled ? "ON" : "OFF"));
+    }
+
+    private Text inputUnitLabel() {
+        return Text.literal("Ekran pokazuje: " + (Config.INSTANCE.ocrInputPoints ? "punkty" : "serca"));
     }
 
     private Text unitLabel() {
-        return Text.literal(Config.INSTANCE.usePoints ? "Liczenie: punkty zdrowia (1 serce = 2)" : "Liczenie: serca");
+        return Text.literal(Config.INSTANCE.usePoints
+                ? "Wyświetlaj: punkty zdrowia"
+                : "Wyświetlaj: serca");
     }
 
     // ------------------------------------------------------------ rysowanie
@@ -158,13 +184,23 @@ public class HeartScreen extends Screen {
         drawElement(ctx, El.TEXT);
 
         int cx = this.width / 2;
-        drawEye(ctx, cx - 78 + 5, 20 + 6, Config.INSTANCE.showText);
-        drawEye(ctx, cx + 2 + 5, 20 + 6, Config.INSTANCE.showBar);
+        drawEye(ctx, cx - 78 + 5, 52 + 6, Config.INSTANCE.showText);
+        drawEye(ctx, cx + 2 + 5, 52 + 6, Config.INSTANCE.showBar);
 
         ctx.drawCenteredTextWithShadow(this.textRenderer,
-                Text.literal("Złap element i przesuń • ciągnij kwadracik ↘ = rozmiar • oko = ukryj • Esc = gotowe")
+                Text.literal("Odczyt serc z ekranu (OCR)")
+                        .formatted(Formatting.WHITE),
+                cx, 7, 0xFFFFFF);
+        ctx.drawCenteredTextWithShadow(this.textRenderer,
+                Text.literal(Config.INSTANCE.ocrRegionSet
+                        ? "Obszar OCR zapisany • ostatni wynik zostaje, gdy liczba zniknie"
+                        : "Kliknij „Zaznacz obszar” i przeciągnij po liczbie zdrowia")
                         .formatted(Formatting.GRAY),
-                cx, 6, 0xFFFFFF);
+                cx, 80, 0xFFFFFF);
+        ctx.drawCenteredTextWithShadow(this.textRenderer,
+                Text.literal("Złap napis lub pasek, aby je przesunąć • kwadracik ↘ zmienia rozmiar • Esc = gotowe")
+                        .formatted(Formatting.GRAY),
+                cx, 92, 0xFFFFFF);
     }
 
     // ------------------------------------------------------------ mysz
