@@ -11,3 +11,16 @@ Przerobiony mod spunkyinsaan (licencja MIT w `LICENSE`).
 - Klawisz **H** = szybkie włączenie/wyłączenie.
 
 Build: GitHub → Actions → **HeartIndicator-mod**, albo `gradle build`.
+
+
+## Odczyt serc z ekranu (OCR)
+
+W menu ustawień (J) dostępne są dodatkowe opcje:
+
+- **Odczyt ekranu ON/OFF** włącza lub wyłącza rozpoznawanie liczby zdrowia.
+- **Zaznacz obszar** otwiera przezroczysty ekran wyboru. Przytrzymaj lewy przycisk i przeciągnij prostokąt wokół samej liczby.
+- **Ekran pokazuje: punkty / serca** określa jednostkę odczytywanej liczby.
+- **Wyświetlaj: punkty zdrowia / serca** określa jednostkę prezentowaną przez HUD. Przeliczenie używa zasady 1 serce = 2 punkty.
+- Odczytany wynik jest zachowywany, gdy liczba chwilowo znika z ekranu. Po zaznaczeniu nowego obszaru poprzedni wynik jest kasowany.
+
+Rozpoznawanie działa lokalnie przez dopasowywanie jasnych cyfr do wbudowanych wzorców i nie wymaga osobnego programu OCR. Najlepiej działa z wyraźnymi, jasnymi cyframi na ciemnym tle. Po zmianie serwera lub wyglądu liczby może być konieczne ponowne zaznaczenie obszaru i sprawdzenie wyniku „Ostatni odczyt OCR” w menu.
