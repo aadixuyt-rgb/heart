@@ -3,7 +3,7 @@ package me.spunkyinsaan.heartindicator;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
-import net.minecraft.client.gl.RenderPipelines;
+import net.minecraft.client.render.RenderLayer;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
@@ -120,19 +120,19 @@ public final class HudRenderer {
         boolean gold = c.showAbsorption && absorption > 0.01f;
         String text = label(health, maxHealth, absorption);
 
-        ctx.getMatrices().pushMatrix();
-        ctx.getMatrices().translate((float) x, (float) y);
-        ctx.getMatrices().scale(scale, scale);
+        ctx.getMatrices().push();
+        ctx.getMatrices().translate(x, y, 0);
+        ctx.getMatrices().scale(scale, scale, 1f);
 
         int ty = 0;
         if (c.showName && name != null) {
             ctx.drawText(mc.textRenderer, Text.literal(name), 0, 0, WHITE, true);
             ty = 11;
         }
-        ctx.drawGuiTexture(RenderPipelines.GUI_TEXTURED, CONTAINER, 0, ty, 9, 9);
-        ctx.drawGuiTexture(RenderPipelines.GUI_TEXTURED, gold ? ABSORB : FULL, 0, ty, 9, 9);
+        ctx.drawGuiTexture(RenderLayer::getGuiTextured, CONTAINER, 0, ty, 9, 9);
+        ctx.drawGuiTexture(RenderLayer::getGuiTextured, gold ? ABSORB : FULL, 0, ty, 9, 9);
         ctx.drawText(mc.textRenderer, Text.literal(text), 12, ty + 1, gold ? GOLD : WHITE, true);
-        ctx.getMatrices().popMatrix();
+        ctx.getMatrices().pop();
     }
 
     /**
@@ -148,9 +148,9 @@ public final class HudRenderer {
         boolean gold = ab > 0.01f;
         int fillW = Math.round(BAR_W * Math.min(1f, (hp + ab) / denom));
 
-        ctx.getMatrices().pushMatrix();
-        ctx.getMatrices().translate((float) x, (float) y);
-        ctx.getMatrices().scale(scale, scale);
+        ctx.getMatrices().push();
+        ctx.getMatrices().translate(x, y, 0);
+        ctx.getMatrices().scale(scale, scale, 1f);
 
         int ty = 0;
         if (barName() && name != null) {
@@ -163,7 +163,7 @@ public final class HudRenderer {
 
         String text = label(health, maxHealth, absorption);
         ctx.drawText(mc.textRenderer, Text.literal(text), (BAR_W - mc.textRenderer.getWidth(text)) / 2, ty + 2, WHITE, true);
-        ctx.getMatrices().popMatrix();
+        ctx.getMatrices().pop();
     }
 
     // ---------------------------------------------------------------- HUD w grze

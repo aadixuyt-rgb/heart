@@ -1,4 +1,4 @@
-# Heart Indicator 2.0 (Fabric 1.21.11, klient)
+# Heart Indicator 2.0 (Fabric 1.21.4, klient)
 
 Przerobiony mod spunkyinsaan (licencja MIT w `LICENSE`).
 
