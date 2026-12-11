@@ -1,5 +1,6 @@
 package me.spunkyinsaan.heartindicator;
 
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -170,9 +171,10 @@ public class HeartScreen extends Screen {
     // ------------------------------------------------------------ mysz
 
     @Override
-    public boolean mouseClicked(double mx, double my, int button) {
-        if (super.mouseClicked(mx, my, button)) return true;
-        if (button != 0) return false;
+    public boolean mouseClicked(Click click, boolean doubled) {
+        if (super.mouseClicked(click, doubled)) return true;
+        if (click.button() != 0) return false;
+        double mx = click.x(), my = click.y();
         for (El e : new El[]{El.TEXT, El.BAR}) {
             if (onHandle(e, mx, my)) {
                 active = e;
@@ -194,8 +196,9 @@ public class HeartScreen extends Screen {
     }
 
     @Override
-    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+    public boolean mouseDragged(Click click, double dx, double dy) {
         Config c = Config.INSTANCE;
+        double mx = click.x(), my = click.y();
         if (active != null && resizing) {
             // od lewego górnego rogu elementu: w prawo/dół = większy, w lewo/górę = mniejszy
             int[] s = base(active);
@@ -218,18 +221,18 @@ public class HeartScreen extends Screen {
             }
             return true;
         }
-        return super.mouseDragged(mx, my, button, dx, dy);
+        return super.mouseDragged(click, dx, dy);
     }
 
     @Override
-    public boolean mouseReleased(double mx, double my, int button) {
+    public boolean mouseReleased(Click click) {
         if (moving || resizing) {
             moving = false;
             resizing = false;
             Config.save();
             return true;
         }
-        return super.mouseReleased(mx, my, button);
+        return super.mouseReleased(click);
     }
 
     /** kółko myszy zmienia rozmiar elementu pod kursorem */
